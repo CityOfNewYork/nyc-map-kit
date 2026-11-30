@@ -185,5 +185,38 @@
   "Showing {shown} of {n} events": {
     "one": "מען ווײַזט {shown} פֿון {n} אונטערנעמונג",
     "other": "מען ווײַזט {shown} פֿון {n} אונטערנעמונגען"
-  }
+  },
+  "Food Help NYC": "Food Help NYC",
+  "Find free food near you": "געפֿינט בחינם עסן לעבן אײַך",
+  "Food pantries and soup kitchens across the five boroughs give out free food.": "שפּײַזקאַמערן און זופּ־קיכן אין אַלע פֿינף באָראָס טיילן אויס בחינם עסן.",
+  "To apply for SNAP and other food benefits, visit": "כּדי זיך צו געבן אַן אַפּליקאַציע אויף SNAP און אַנדערע עסן־בענעפֿיטן, באַזוכט",
+  "Hours and locations are subject to change.": "די שעהען און ערטער קענען זיך ענדערן.",
+  "It is possible additional food locations are open but not featured on this map.": "עס איז מעגלעך אַז נאָך עסן־ערטער זענען אָפֿן אָבער ווערן נישט געוויזן אויף דער מאַפּע.",
+  "Map of free food locations": "מאַפּע פֿון ערטער מיט בחינם עסן",
+  "Food locations": "עסן־ערטער",
+  "No locations match your filters.": "קיין ערטער פּאַסן נישט צו אײַערע פֿילטערס.",
+  "{n} locations": {
+    "one": "{n} אָרט",
+    "other": "{n} ערטער"
+  },
+  "Showing {shown} of {n} locations": {
+    "one": "מען ווײַזט {shown} פֿון {n} אָרט",
+    "other": "מען ווײַזט {shown} פֿון {n} ערטער"
+  },
+  "Show {n} locations": {
+    "one": "ווײַזן {n} אָרט",
+    "other": "ווײַזן {n} ערטער"
+  },
+  "These locations are in the same place.": "די דאָזיקע ערטער זענען אויף איין פּלאַץ.",
+  "Location type": "סאָרט אָרט",
+  "Opens {day} at {time}": "עפֿנט זיך {day} {time}",
+  "For official locations, see Food Help NYC.": "פֿאַר די אָפֿיציעלע ערטער, זעט Food Help NYC.",
+  "Food pantry": "שפּײַזקאַמער",
+  "Soup kitchen": "זופּ־קיך",
+  "Food pantry – Halal": "שפּײַזקאַמער – חלאַל",
+  "Food pantry – HIV customers": "שפּײַזקאַמער – קונים מיט HIV",
+  "Food pantry – Kosher": "שפּײַזקאַמער – כּשר",
+  "Food pantry – Mobile": "שפּײַזקאַמער – באַוועגלעך",
+  "Soup kitchen – Kosher": "זופּ־קיך – כּשר",
+  "Soup kitchen – Mobile": "זופּ־קיך – באַוועגלעך"
 }

@@ -185,5 +185,38 @@
   "Showing {shown} of {n} events": {
     "one": "Mostrando {shown} de {n} evento",
     "other": "Mostrando {shown} de {n} eventos"
-  }
+  },
+  "Food Help NYC": "Food Help NYC",
+  "Find free food near you": "Encuentre comida gratis cerca de usted",
+  "Food pantries and soup kitchens across the five boroughs give out free food.": "Las despensas de alimentos y los comedores comunitarios de los cinco condados ofrecen comida gratis.",
+  "To apply for SNAP and other food benefits, visit": "Para solicitar SNAP y otros beneficios de alimentos, visite",
+  "Hours and locations are subject to change.": "Los horarios y los lugares están sujetos a cambios.",
+  "It is possible additional food locations are open but not featured on this map.": "Es posible que haya otros lugares de comida abiertos que no aparecen en este mapa.",
+  "Map of free food locations": "Mapa de lugares con comida gratis",
+  "Food locations": "Lugares de comida",
+  "No locations match your filters.": "Ningún lugar coincide con sus filtros.",
+  "{n} locations": {
+    "one": "{n} lugar",
+    "other": "{n} lugares"
+  },
+  "Showing {shown} of {n} locations": {
+    "one": "Mostrando {shown} de {n} lugar",
+    "other": "Mostrando {shown} de {n} lugares"
+  },
+  "Show {n} locations": {
+    "one": "Mostrar {n} lugar",
+    "other": "Mostrar {n} lugares"
+  },
+  "These locations are in the same place.": "Estos lugares están en el mismo sitio.",
+  "Location type": "Tipo de lugar",
+  "Opens {day} at {time}": "Abre el {day} a las {time}",
+  "For official locations, see Food Help NYC.": "Para ver los lugares oficiales, visite Food Help NYC.",
+  "Food pantry": "Despensa de alimentos",
+  "Soup kitchen": "Comedor comunitario",
+  "Food pantry – Halal": "Despensa de alimentos – Halal",
+  "Food pantry – HIV customers": "Despensa de alimentos – Clientes con VIH",
+  "Food pantry – Kosher": "Despensa de alimentos – Kosher",
+  "Food pantry – Mobile": "Despensa de alimentos – Móvil",
+  "Soup kitchen – Kosher": "Comedor comunitario – Kosher",
+  "Soup kitchen – Mobile": "Comedor comunitario – Móvil"
 }

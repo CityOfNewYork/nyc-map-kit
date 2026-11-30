@@ -184,5 +184,36 @@
     "many": "{n} فعالية",
     "other": "{n} فعالية"
   },
-  "Showing {shown} of {n} events": "عرض {shown} من {n}"
+  "Showing {shown} of {n} events": "عرض {shown} من {n}",
+  "Food Help NYC": "Food Help NYC",
+  "Find free food near you": "ابحث عن طعام مجاني بالقرب منك",
+  "Food pantries and soup kitchens across the five boroughs give out free food.": "توزّع بنوك الطعام والمطابخ الخيرية في الأحياء الخمسة طعامًا مجانيًا.",
+  "To apply for SNAP and other food benefits, visit": "للتقدّم بطلب للحصول على SNAP ومزايا غذائية أخرى، تفضّل بزيارة",
+  "Hours and locations are subject to change.": "مواعيد العمل والمواقع عرضة للتغيير.",
+  "It is possible additional food locations are open but not featured on this map.": "قد تكون هناك مواقع أخرى للطعام مفتوحة لكنها غير معروضة على هذه الخريطة.",
+  "Map of free food locations": "خريطة مواقع الطعام المجاني",
+  "Food locations": "مواقع الطعام",
+  "No locations match your filters.": "لا توجد مواقع تطابق عوامل التصفية.",
+  "{n} locations": {
+    "zero": "{n} مواقع",
+    "one": "موقع واحد",
+    "two": "موقعان",
+    "few": "{n} مواقع",
+    "many": "{n} موقعًا",
+    "other": "{n} موقع"
+  },
+  "Showing {shown} of {n} locations": "عرض {shown} من {n}",
+  "Show {n} locations": "عرض المواقع ({n})",
+  "These locations are in the same place.": "هذه المواقع في المكان نفسه.",
+  "Location type": "نوع الموقع",
+  "Opens {day} at {time}": "يفتح {day} الساعة {time}",
+  "For official locations, see Food Help NYC.": "للاطلاع على المواقع الرسمية، راجع Food Help NYC.",
+  "Food pantry": "بنك طعام",
+  "Soup kitchen": "مطبخ خيري",
+  "Food pantry – Halal": "بنك طعام – حلال",
+  "Food pantry – HIV customers": "بنك طعام – للمصابين بفيروس نقص المناعة البشرية",
+  "Food pantry – Kosher": "بنك طعام – كوشر",
+  "Food pantry – Mobile": "بنك طعام – متنقل",
+  "Soup kitchen – Kosher": "مطبخ خيري – كوشر",
+  "Soup kitchen – Mobile": "مطبخ خيري – متنقل"
 }

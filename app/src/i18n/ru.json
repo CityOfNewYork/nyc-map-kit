@@ -209,5 +209,44 @@
     "few": "Показано {shown} из {n} мероприятий",
     "many": "Показано {shown} из {n} мероприятий",
     "other": "Показано {shown} из {n} мероприятия"
-  }
+  },
+  "Food Help NYC": "Food Help NYC",
+  "Find free food near you": "Найдите бесплатную еду рядом с вами",
+  "Food pantries and soup kitchens across the five boroughs give out free food.": "Продуктовые банки и бесплатные столовые во всех пяти районах раздают бесплатную еду.",
+  "To apply for SNAP and other food benefits, visit": "Чтобы подать заявку на SNAP и другие продовольственные пособия, посетите",
+  "Hours and locations are subject to change.": "Часы работы и адреса могут меняться.",
+  "It is possible additional food locations are open but not featured on this map.": "Возможно, открыты и другие места раздачи еды, которых нет на этой карте.",
+  "Map of free food locations": "Карта мест с бесплатной едой",
+  "Food locations": "Места раздачи еды",
+  "No locations match your filters.": "Нет мест, соответствующих фильтрам.",
+  "{n} locations": {
+    "one": "{n} место",
+    "few": "{n} места",
+    "many": "{n} мест",
+    "other": "{n} места"
+  },
+  "Showing {shown} of {n} locations": {
+    "one": "Показано {shown} из {n} места",
+    "few": "Показано {shown} из {n} мест",
+    "many": "Показано {shown} из {n} мест",
+    "other": "Показано {shown} из {n} места"
+  },
+  "Show {n} locations": {
+    "one": "Показать {n} место",
+    "few": "Показать {n} места",
+    "many": "Показать {n} мест",
+    "other": "Показать {n} места"
+  },
+  "These locations are in the same place.": "Эти места находятся в одной точке.",
+  "Location type": "Тип места",
+  "Opens {day} at {time}": "Откроется: {day}, {time}",
+  "For official locations, see Food Help NYC.": "Официальный список мест — на сайте Food Help NYC.",
+  "Food pantry": "Продуктовый банк",
+  "Soup kitchen": "Бесплатная столовая",
+  "Food pantry – Halal": "Продуктовый банк – Халяль",
+  "Food pantry – HIV customers": "Продуктовый банк – Для людей с ВИЧ",
+  "Food pantry – Kosher": "Продуктовый банк – Кошерный",
+  "Food pantry – Mobile": "Продуктовый банк – Мобильный",
+  "Soup kitchen – Kosher": "Бесплатная столовая – Кошерная",
+  "Soup kitchen – Mobile": "Бесплатная столовая – Мобильная"
 }

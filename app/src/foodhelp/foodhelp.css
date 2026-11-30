@@ -1,0 +1,46 @@
+/* Food Help's look, on top of the kit's style.css and warming's layout (warming.css),
+   which this page shares. Colours change; the layout does not. */
+
+/* Deep green where warming has navy: the top bar, the hero, the map view's toolbar and
+   frame, all of which take --link-hover. Green for links, buttons and the selected row,
+   and pale green tints under them. White on the deep green is 12:1, the green 6.5:1 on
+   white and 5.7:1 on the pale green. */
+:root {
+  --link-hover: #123d2b;
+  --primary:    #1d6b47;
+  --link:       #1d6b47;
+  --selected:   #e6f4ec;
+  --hover:      #f3faf6;
+}
+
+/* The site's name in a harvest yellow, 7.9:1 on the deep green. */
+.site-title { color: #ffc857; }
+.official-notice { background: #0b2a1d; }
+
+/* A filter that is on: tinted green, with dark green text. */
+.pill.on,
+.pill[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--selected);
+  color: #0d3b26;
+}
+
+/* That hours and places change: pale amber, with the mark in dark amber. */
+.notice {
+  border-color: #ffd38a;
+  background: #fff6e5;
+}
+.notice svg { color: #b45309; }
+
+/* The search button in the soup kitchens' burnt orange (its white mark is 4.6:1). */
+.hero .search-submit { background: #c2410c; }
+.hero .search-submit:hover { background: #9a3412; }
+
+/* A card's hours: each service's open days, a line each. */
+.program-hours,
+.program-hours-service {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.program-hours { gap: 8px; }
