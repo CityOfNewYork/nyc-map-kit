@@ -28,13 +28,23 @@ interface LayerResponse {
 
 /** A record's fields as the page reads them. ArcGIS keeps `opens` as a time of day
  *  ("07:00:00"; `closes` stays text, since "24:00" is not one), yes or no as 1 or 0, and
- *  an empty field as null; it also adds its own ObjectId. */
+ *  an empty field as null; it also adds its own ObjectId.
+ *
+ *  A record that keeps its street, `borough_name` and `zip_code` in separate fields is
+ *  shown as one address line, "234 East 149th Street, Bronx 10451", and its
+ *  `borough_name` is the borough the list sorts by. */
 export function centerFromRecord(record: LayerRecord): SiteProperties {
   const properties: Record<string, unknown> = {};
   for (const [field, value] of Object.entries(record)) {
     if (value !== null && field !== "ObjectId") properties[field] = value;
   }
   if (typeof record.opens === "string") properties.opens = record.opens.slice(0, 5);
+  const { address, borough_name: borough, zip_code: zip } = record;
+  if (borough || zip) {
+    const place = [borough, zip].filter(Boolean).join(" ");
+    properties.address = [address, place].filter(Boolean).join(", ");
+    if (borough) properties.borough = borough;
+  }
   for (const field of ["wheelchair", "pets"]) {
     if (typeof record[field] === "number") properties[field] = record[field] === 1;
   }

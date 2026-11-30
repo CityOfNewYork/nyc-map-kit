@@ -25,6 +25,16 @@ describe("centerFromRecord", () => {
   test("reads 1 as yes", () => {
     expect(centerFromRecord({ ...record, pets: 1 })).toMatchObject({ wheelchair: true, pets: true });
   });
+  test("joins a street, borough and ZIP code kept apart into one address line", () => {
+    const parts = { ...record, address: "234 East 149th Street", borough: null,
+                    borough_name: "Bronx", zip_code: "10451" };
+    expect(centerFromRecord(parts))
+      .toMatchObject({ address: "234 East 149th Street, Bronx 10451", borough: "Bronx" });
+    expect(centerFromRecord({ ...parts, zip_code: null }))
+      .toMatchObject({ address: "234 East 149th Street, Bronx" });
+    expect(centerFromRecord({ ...parts, borough_name: null }))
+      .toMatchObject({ address: "234 East 149th Street, 10451" });
+  });
   test("leaves out empty hours and yes-or-no fields", () => {
     const properties = centerFromRecord({ ...record, opens: null, wheelchair: null });
     expect(properties).not.toHaveProperty("opens");
