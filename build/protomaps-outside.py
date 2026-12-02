@@ -12,6 +12,11 @@ STREETS_ZOOM. At the opening zoom about 70% of the bytes a browser downloads des
 outside the city, so dropping them makes the map lighter to load, and the browser has
 nothing to hide.
 
+Each tile outside the city or crossing its line also gets a layer of its own, `outside_city`:
+one polygon, the tile with the city cut out of it, which the style greys and mutes the
+parks under. It comes with the tile it covers, so the map never draws the grey before the
+land under it.
+
 Roads are cut at the city line. The part inside the city is kept as it was; the part
 outside is kept only where the map shows it, and marked `outside_city`, so the style can
 draw it pale without testing anything in the browser. Other features are never cut: a
@@ -19,6 +24,9 @@ tile the line does not cross is decided whole, and in a tile it crosses each sep
 shape is tested vertex by vertex and dropped if it lies wholly outside the city. (Up to
 z14 Protomaps merges many streets or buildings into one feature, which is why shapes, not
 features, are tested.) So a building or park that crosses the line keeps its outside part.
+
+It runs once, on a file fresh from build/protomaps.sh, and stops on a file it has
+already written.
 
 Writes the result through an MBTiles file, which `pmtiles convert` turns back into a
 PMTiles archive, so it needs the pmtiles CLI on PATH, as build/protomaps.sh does.
@@ -52,8 +60,14 @@ KEEP_OUTSIDE = {"earth": None, "water": None, "landuse": PARKS | {"pier"}}
 # the same zoom as those inside it (and as on the NYC basemap). Below it the tiles carry
 # major roads, which would add bytes to the views that show the whole city.
 STREETS_ZOOM = 12
-# The mark on a road's part outside the city: a boolean property.
+# The mark on a road's part outside the city: a boolean property. Also the name of the
+# layer that holds the outside's shape.
 MARK = "outside_city"
+# How far the outside's shape reaches past its tile, in tile units (4096 to a tile's
+# side), and how far the city cut out of it does. A renderer clips each tile to its own
+# square, so these edges are never drawn, and the city's hole never touches the shape's
+# outer edge.
+OUTSIDE_BUFFER, CITY_BUFFER = 128, 64
 
 
 # ------------------------------------------------------------------------- the city line
@@ -64,10 +78,10 @@ def load_city():
     edges = [(r[i], r[i + 1]) for r in rings for i in range(len(r) - 1)]
     xs = [p[0] for r in rings for p in r]
     ys = [p[1] for r in rings for p in r]
-    return edges, (min(xs), min(ys), max(xs), max(ys))
+    return rings, edges, (min(xs), min(ys), max(xs), max(ys))
 
 
-EDGES, CITY_BOX = load_city()
+RINGS, EDGES, CITY_BOX = load_city()
 
 
 def inside(lon, lat):
@@ -282,15 +296,80 @@ def geometry_kind(feature):
     return 1
 
 
-def tile_edges(z, x, y, extent):
-    """The city line in this tile's coordinates."""
+def tile_projection(z, x, y, extent):
+    """A function from longitude and latitude to this tile's coordinates."""
     n = 2 ** z
     def project(lon, lat):
         r = math.radians(lat)
         tx = (lon + 180) / 360 * n
         ty = (1 - math.log(math.tan(r) + 1 / math.cos(r)) / math.pi) / 2 * n
         return (tx - x) * extent, (ty - y) * extent
+    return project
+
+
+def tile_edges(z, x, y, extent):
+    """The city line in this tile's coordinates."""
+    project = tile_projection(z, x, y, extent)
     return [(project(*a), project(*b)) for a, b in EDGES]
+
+
+def clip_to_square(ring, lo, hi):
+    """The ring clipped to the square from (lo, lo) to (hi, hi), by Sutherland–Hodgman: one
+    side of the square at a time. Rounded to whole tile units, and [] if nothing is left.
+    Where a ring leaves the square and comes back, the result runs along the square's side
+    between the two, which adds no area."""
+    points = ring[:-1] if ring[0] == ring[-1] else list(ring)
+    for axis, bound, keep in ((0, lo, lambda v: v >= lo), (0, hi, lambda v: v <= hi),
+                              (1, lo, lambda v: v >= lo), (1, hi, lambda v: v <= hi)):
+        def cut(a, b):
+            t = (bound - a[axis]) / (b[axis] - a[axis])
+            return a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
+        out = []
+        for i, b in enumerate(points):
+            a = points[i - 1]
+            if keep(b[axis]):
+                if not keep(a[axis]):
+                    out.append(cut(a, b))
+                out.append(b)
+            elif keep(a[axis]):
+                out.append(cut(a, b))
+        points = out
+        if not points:
+            return []
+    ring = []
+    for px, py in points:
+        point = (round(px), round(py))
+        if not ring or ring[-1] != point:
+            ring.append(point)
+    if len(ring) > 1 and ring[0] == ring[-1]:
+        ring.pop()
+    return ring if len(ring) >= 3 else []
+
+
+def outside_layer(z, x, y, extent=4096):
+    """The `outside_city` layer for this tile: one polygon, the tile and OUTSIDE_BUFFER
+    around it, with the city's parts in the tile cut out as holes. The vector tile spec
+    winds an outer ring one way and a hole the other (positive and negative area here)."""
+    reach = OUTSIDE_BUFFER
+    outer = [(-reach, -reach), (extent + reach, -reach),
+             (extent + reach, extent + reach), (-reach, extent + reach)]
+    if area(outer) < 0:
+        outer.reverse()
+    project = tile_projection(z, x, y, extent)
+    holes = []
+    for ring in RINGS:
+        hole = clip_to_square([project(*p) for p in ring], -CITY_BUFFER, extent + CITY_BUFFER)
+        if hole:
+            holes.append(hole[::-1] if area(hole) > 0 else hole)
+    geometry = encode([[outer] + holes], 3)
+    feature = (encode_varint(3 << 3) + encode_varint(3)              # a polygon
+               + encode_varint(4 << 3 | 2) + encode_varint(len(geometry)) + geometry)
+    name = MARK.encode()
+    layer = (encode_varint(15 << 3) + encode_varint(2)               # spec version 2
+             + encode_varint(1 << 3 | 2) + encode_varint(len(name)) + name
+             + encode_varint(2 << 3 | 2) + encode_varint(len(feature)) + feature
+             + encode_varint(5 << 3) + encode_varint(extent))
+    return encode_varint(3 << 3 | 2) + encode_varint(len(layer)) + layer
 
 
 def inside_tile(px, py, edges):
@@ -378,7 +457,7 @@ def marked(feature, key, value):
 
 def trim(tile, z, x, y, line_crosses_tile):
     """The tile with everything outside the city dropped that the map does not show there,
-    and the roads cut at the line with their outside parts marked."""
+    the roads cut at the line with their outside parts marked, and the outside's shape."""
     out = bytearray()
     for number, layer, raw in fields(tile):
         if number != 3:
@@ -435,7 +514,7 @@ def trim(tile, z, x, y, line_crosses_tile):
             body += encode_varint(4 << 3 | 2) + encode_varint(len(true)) + true
         if kept:
             out += encode_varint(3 << 3 | 2) + encode_varint(len(body)) + body
-    return bytes(out)
+    return bytes(out + outside_layer(z, x, y))
 
 
 # ----------------------------------------------------------------------------- PMTiles
@@ -509,6 +588,9 @@ def read_pmtiles(path):
 
 def main():
     metadata, minzoom, maxzoom, bounds, tiles = read_pmtiles(TILES)
+    layers = metadata.get("vector_layers", [])
+    if any(layer.get("id") == MARK for layer in layers):
+        raise SystemExit(f"{TILES} has been trimmed already; cut a fresh one with build/protomaps.sh")
     before = os.path.getsize(TILES)
     with tempfile.TemporaryDirectory() as tmp:
         mbtiles = os.path.join(tmp, "nyc.mbtiles")
@@ -518,7 +600,7 @@ def main():
                    "tile_row INTEGER, tile_data BLOB)")
         rows = {"format": "pbf", "minzoom": str(minzoom), "maxzoom": str(maxzoom),
                 "bounds": ",".join(map(str, bounds)),
-                "json": json.dumps({"vector_layers": metadata.get("vector_layers", [])})}
+                "json": json.dumps({"vector_layers": layers + [{"id": MARK, "fields": {}}]})}
         for key, value in metadata.items():
             if key != "vector_layers" and isinstance(value, str):
                 rows.setdefault(key, value)

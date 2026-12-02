@@ -41,8 +41,8 @@ jobs:
       - name: Download the Protomaps basemap
         if: github.ref == 'refs/heads/main'
         env:
-          BASEMAP_URL: https://github.com/CityOfNewYork/nyc-map-kit/releases/download/basemap-20261019-3/nyc-20261019-3.pmtiles
-          BASEMAP_SHA256: b36c554f9ed888292c924c24ab7b9e6738b6c58212586337ea2df000b28ad2ca
+          BASEMAP_URL: https://github.com/CityOfNewYork/nyc-map-kit/releases/download/basemap-20261201/nyc-20261201.pmtiles
+          BASEMAP_SHA256: bdab9606cf5e3988318837bf2cafcdcf054ccab5a8b64d5aa4094bbb3b6efed1
         run: |
           curl -fsSL --retry 3 "$BASEMAP_URL" -o app/public/nyc.pmtiles
           echo "$BASEMAP_SHA256  app/public/nyc.pmtiles" | sha256sum -c -

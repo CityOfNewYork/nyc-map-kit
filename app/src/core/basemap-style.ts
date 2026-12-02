@@ -15,12 +15,11 @@
  * Each basemap's own rules live in basemaps/, one file per basemap; basemaps/index.ts
  * lists them.
  */
-import type { Feature, FeatureCollection, MultiLineString, Point, Polygon } from "geojson";
+import type { Feature, FeatureCollection, MultiLineString, Point } from "geojson";
 import type {
   ExpressionSpecification, FillLayerSpecification, FilterSpecification, LayerSpecification,
   StyleSpecification,
 } from "maplibre-gl";
-import CITY_LIMITS from "./city-limits.json";
 import CITY_LINE from "./city-line.json";
 import { STATION_COLOR, STATION_ICON } from "./station-icon.ts";
 
@@ -523,9 +522,10 @@ export function reportUnmatched(style: StyleSpecification, hits: Record<string, 
  *
  * The line is the city's own: City Planning's borough boundaries with water included,
  * merged into one outline by build/city-limits.py. Each basemap empties the outside its
- * own way, as cheaply as its tiles allow: the Protomaps file is cut down when it is built
- * (build/protomaps-outside.py), so the browser has nothing to hide; OTI's tiles split
- * their layers at the city line (quietNycRegion).
+ * own way, as cheaply as its tiles allow, and draws the grey from its own tiles, so it
+ * comes with the land under it: the Protomaps file is cut down when it is built, and
+ * carries the outside's shape (build/protomaps-outside.py), so the browser has nothing to
+ * hide; OTI's tiles split their layers at the city line (quietNycRegion).
  */
 
 /** The outside: a cool grey laid over the ground, how much of a road and of a park
@@ -533,36 +533,6 @@ export function reportUnmatched(style: StyleSpecification, hits: Record<string, 
 export const OUTSIDE = {
   color: "#4f5b78", opacity: 0.13, streets: 0.35, parks: 0.3, line: "#686868",
 };
-
-/** Everything outside the city: the world, with the city's rings cut out of it. */
-const OUTSIDE_CITY: Polygon = {
-  type: "Polygon",
-  coordinates: [
-    [[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]],
-    ...CITY_LIMITS.geometry.coordinates.map((polygon) => [...polygon[0]].reverse()),
-  ],
-};
-
-/**
- * Grey the land outside the city, in place, directly under the layer `below`: the first
- * water layer drawn over the land, so water outside the city keeps its colour. It is one
- * fill of one polygon, which costs the map next to nothing to draw.
- */
-export function greyOutsideCity(style: StyleSpecification, below: string): StyleSpecification {
-  const at = style.layers.findIndex((l) => l.id === below);
-  if (at < 0) {
-    reportUnmatched(style, { [below]: 0 });
-    return style;
-  }
-  style.sources = Object.assign({}, style.sources, {
-    outside_city: { type: "geojson" as const, data: OUTSIDE_CITY },
-  });
-  style.layers.splice(at, 0, {
-    id: "outside_city", type: "fill", source: "outside_city",
-    paint: { "fill-color": OUTSIDE.color, "fill-opacity": OUTSIDE.opacity },
-  });
-  return style;
-}
 
 /**
  * Dash the city line where it crosses land, in place, as the NYC basemap draws its county

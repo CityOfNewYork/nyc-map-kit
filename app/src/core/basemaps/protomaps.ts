@@ -22,7 +22,7 @@ import {
   addBoroughLabels, addLandmarkLabels, addSubwayStations, and, CEMETERY_HEAD_START,
   dotCityLine, flatBuildings, nameExpression, NEIGHBOURHOOD_ZOOM, PARK_NAME_COLOR,
   PARK_NAME_ZOOM, POSITRON_BUILDING, POSITRON_LAND, OUTSIDE, POSITRON_ROADS, POSITRON_RUNWAY,
-  greyOutsideCity, OTI_CREDIT, SHIELD_ZOOM, warmTint,
+  OTI_CREDIT, reportUnmatched, SHIELD_ZOOM, warmTint,
 } from "../basemap-style.ts";
 import type { Palette } from "./index.ts";
 
@@ -73,7 +73,27 @@ export function protomapsStyle(
   // Outside the city the file holds only land, water, parks and roads
   // (build/protomaps-outside.py), so all that is left to do there is the grey and the
   // parks.
-  return warmTint(muteParksOutside(greyOutsideCity(style, "water")));
+  return warmTint(muteParksOutside(greyOutsideCity(style)));
+}
+
+/** The outside's shape: in each tile outside the city or crossing its line, the tile with
+ *  the city cut out (build/protomaps-outside.py). It comes with the land it covers, so
+ *  the grey is never drawn on its own while the tiles load. */
+const OUTSIDE_SHAPE = { source: SOURCE, "source-layer": "outside_city" } as const;
+
+/** Grey the land outside the city, in place, directly under the water, so water outside
+ *  the city keeps its colour. */
+function greyOutsideCity(style: StyleSpecification): StyleSpecification {
+  const at = style.layers.findIndex((l) => l.id === "water");
+  if (at < 0) {
+    reportUnmatched(style, { water: 0 });
+    return style;
+  }
+  style.layers.splice(at, 0, {
+    id: "outside_city", type: "fill", ...OUTSIDE_SHAPE,
+    paint: { "fill-color": OUTSIDE.color, "fill-opacity": OUTSIDE.opacity },
+  });
+  return style;
 }
 
 /** River lines from this zoom, not Protomaps' z9: below it the rivers wide enough to
@@ -126,9 +146,9 @@ function quietAirports(style: StyleSpecification) {
 function muteParksOutside(style: StyleSpecification): StyleSpecification {
   const earth = style.layers.find((l) => l.id === "earth");
   const at = style.layers.findIndex((l) => l.id === "landuse_runway");
-  if (earth?.type !== "fill" || at < 0 || !style.sources.outside_city) return style;
+  if (earth?.type !== "fill" || at < 0) return style;
   style.layers.splice(at, 0, {
-    id: "outside_land", type: "fill", source: "outside_city",
+    id: "outside_land", type: "fill", ...OUTSIDE_SHAPE,
     paint: { "fill-color": earth.paint?.["fill-color"], "fill-opacity": 1 - OUTSIDE.parks },
   });
   return style;

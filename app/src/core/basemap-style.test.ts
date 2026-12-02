@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import type { LayerSpecification, StyleSpecification } from "maplibre-gl";
-import { addSubwayStations, greyOutsideCity } from "./basemap-style.ts";
+import { addSubwayStations } from "./basemap-style.ts";
 import { STATION_ICON } from "./station-icon.ts";
 
 const style = (): StyleSpecification => ({
@@ -13,11 +13,6 @@ const style = (): StyleSpecification => ({
       filter: ["==", "kind", "town"] },
     { id: "shields", type: "symbol", source: "tiles", "source-layer": "roads" },
   ] as LayerSpecification[],
-});
-
-test("grey the land outside the city directly under the water", () => {
-  const ids = greyOutsideCity(style(), "water").layers.map((l) => l.id);
-  expect(ids.slice(0, 3)).toEqual(["land", "outside_city", "water"]);
 });
 
 test("draw the subway's stations from the MTA's file as the top layer, named from z14", () => {

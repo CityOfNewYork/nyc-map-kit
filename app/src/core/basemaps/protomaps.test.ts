@@ -99,6 +99,9 @@ describe("the Protomaps basemap", () => {
 
   test("greys the land outside the city under the water, with no test in the browser", () => {
     expect(ids.indexOf("outside_city")).toBe(ids.indexOf("water") - 1);
+    // The shape comes in the tiles, with the land under it, so the grey never draws alone.
+    expect(layer("outside_city")).toMatchObject({ source: "protomaps", "source-layer": "outside_city" });
+    expect(style.sources.outside_city).toBeUndefined();
     // The file holds nothing outside the city to hide (build/protomaps-outside.py).
     expect(JSON.stringify(style.layers)).not.toContain('"within"');
   });
@@ -106,7 +109,7 @@ describe("the Protomaps basemap", () => {
   test("mutes the parks outside the city under the land's colour, above every green", () => {
     const earth = layer("earth");
     const land = earth?.type === "fill" ? earth.paint?.["fill-color"] : undefined;
-    expect(layer("outside_land")).toMatchObject({ source: "outside_city",
+    expect(layer("outside_land")).toMatchObject({ source: "protomaps", "source-layer": "outside_city",
       paint: { "fill-color": land, "fill-opacity": 1 - OUTSIDE.parks } });
     expect(ids.indexOf("outside_land")).toBe(ids.indexOf("landuse_runway") - 1);
     expect(ids.indexOf("outside_land")).toBeGreaterThan(ids.indexOf("landuse_urban_green"));
