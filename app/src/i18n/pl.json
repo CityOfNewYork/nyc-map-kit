@@ -209,5 +209,44 @@
     "few": "Pokazano {shown} z {n} wydarzeń",
     "many": "Pokazano {shown} z {n} wydarzeń",
     "other": "Pokazano {shown} z {n} wydarzenia"
-  }
+  },
+  "Food Help NYC": "Food Help NYC",
+  "Find free food near you": "Znajdź darmowe jedzenie w pobliżu",
+  "Food pantries and soup kitchens across the five boroughs give out free food.": "Banki żywności i jadłodajnie we wszystkich pięciu dzielnicach rozdają darmowe jedzenie.",
+  "To apply for SNAP and other food benefits, visit": "Aby ubiegać się o SNAP i inne świadczenia żywnościowe, odwiedź",
+  "Hours and locations are subject to change.": "Godziny i miejsca mogą ulec zmianie.",
+  "It is possible additional food locations are open but not featured on this map.": "Możliwe, że otwarte są też inne miejsca z jedzeniem, których nie ma na tej mapie.",
+  "Map of free food locations": "Mapa miejsc z darmowym jedzeniem",
+  "Food locations": "Miejsca z jedzeniem",
+  "No locations match your filters.": "Żadne miejsce nie pasuje do filtrów.",
+  "{n} locations": {
+    "one": "{n} miejsce",
+    "few": "{n} miejsca",
+    "many": "{n} miejsc",
+    "other": "{n} miejsca"
+  },
+  "Showing {shown} of {n} locations": {
+    "one": "Pokazano {shown} z {n} miejsca",
+    "few": "Pokazano {shown} z {n} miejsc",
+    "many": "Pokazano {shown} z {n} miejsc",
+    "other": "Pokazano {shown} z {n} miejsca"
+  },
+  "Show {n} locations": {
+    "one": "Pokaż {n} miejsce",
+    "few": "Pokaż {n} miejsca",
+    "many": "Pokaż {n} miejsc",
+    "other": "Pokaż {n} miejsca"
+  },
+  "These locations are in the same place.": "Te miejsca znajdują się w tym samym punkcie.",
+  "Location type": "Rodzaj miejsca",
+  "Opens {day} at {time}": "Otwarcie: {day}, {time}",
+  "For official locations, see Food Help NYC.": "Oficjalne miejsca znajdziesz w Food Help NYC.",
+  "Food pantry": "Bank żywności",
+  "Soup kitchen": "Jadłodajnia",
+  "Food pantry – Halal": "Bank żywności – Halal",
+  "Food pantry – HIV customers": "Bank żywności – Osoby z HIV",
+  "Food pantry – Kosher": "Bank żywności – Koszerny",
+  "Food pantry – Mobile": "Bank żywności – Mobilny",
+  "Soup kitchen – Kosher": "Jadłodajnia – Koszerna",
+  "Soup kitchen – Mobile": "Jadłodajnia – Mobilna"
 }

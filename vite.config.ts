@@ -8,7 +8,9 @@ import { defineConfig } from "vitest/config";
 // on a second dataset, <site>/app/examples.html embeds that one at several sizes, and
 // <site>/app/compare.html shows two basemaps side by side. <site>/app/wheelchair-friendly.html
 // is the block on the City's wheelchair friendly restaurants. <site>/app/trick-or-streets.html
-// is the warming page's layout on NYC DOT's Trick-or-Streets events.
+// is the warming page's layout on NYC DOT's Trick-or-Streets events, and
+// <site>/app/foodhelp.html is the same layout on Food Help NYC's food pantries and soup
+// kitchens, read live from the City's layer.
 //
 // `base: "./"` makes every built URL relative. The block has to work at localhost, under
 // the GitHub Pages subpath, and wherever a city host puts it, without a rebuild per host.
@@ -34,7 +36,8 @@ export default defineConfig({
         "src/test/**",
         "src/main.tsx",
         "src/warming/main.tsx",
-        "src/trick-or-streets/main.tsx"
+        "src/trick-or-streets/main.tsx",
+        "src/foodhelp/main.tsx"
       ],
 
       // The pure logic may not fall below a little under what its tests reach, so new
@@ -44,6 +47,7 @@ export default defineConfig({
         "src/logic/**": { statements: 95, branches: 85, functions: 95, lines: 95 },
         "src/warming/logic/**": { statements: 95, branches: 95, functions: 95, lines: 95 },
         "src/trick-or-streets/logic/**": { statements: 95, branches: 95, functions: 95, lines: 95 },
+        "src/foodhelp/logic/**": { statements: 95, branches: 95, functions: 95, lines: 95 },
       }
     }
   },
@@ -66,6 +70,7 @@ export default defineConfig({
         "computer-centers": resolve(import.meta.dirname, "app/computer-centers.html"),
         "wheelchair-friendly": resolve(import.meta.dirname, "app/wheelchair-friendly.html"),
         "trick-or-streets": resolve(import.meta.dirname, "app/trick-or-streets.html"),
+        foodhelp: resolve(import.meta.dirname, "app/foodhelp.html"),
       },
     },
   },

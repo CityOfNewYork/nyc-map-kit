@@ -185,5 +185,38 @@
   "Showing {shown} of {n} events": {
     "one": "{shown} di {n} evento",
     "other": "{shown} di {n} eventi"
-  }
+  },
+  "Food Help NYC": "Food Help NYC",
+  "Find free food near you": "Trova cibo gratuito vicino a te",
+  "Food pantries and soup kitchens across the five boroughs give out free food.": "Dispense alimentari e mense sociali in tutti e cinque i distretti distribuiscono cibo gratuito.",
+  "To apply for SNAP and other food benefits, visit": "Per richiedere lo SNAP e altri aiuti alimentari, visita",
+  "Hours and locations are subject to change.": "Orari e luoghi possono cambiare.",
+  "It is possible additional food locations are open but not featured on this map.": "Potrebbero esserci altri luoghi aperti che distribuiscono cibo ma non compaiono su questa mappa.",
+  "Map of free food locations": "Mappa dei luoghi con cibo gratuito",
+  "Food locations": "Luoghi di distribuzione alimentare",
+  "No locations match your filters.": "Nessun luogo corrisponde ai filtri.",
+  "{n} locations": {
+    "one": "{n} luogo",
+    "other": "{n} luoghi"
+  },
+  "Showing {shown} of {n} locations": {
+    "one": "{shown} di {n} luogo",
+    "other": "{shown} di {n} luoghi"
+  },
+  "Show {n} locations": {
+    "one": "Mostra {n} luogo",
+    "other": "Mostra {n} luoghi"
+  },
+  "These locations are in the same place.": "Questi luoghi si trovano nello stesso posto.",
+  "Location type": "Tipo di luogo",
+  "Opens {day} at {time}": "Apre {day} alle {time}",
+  "For official locations, see Food Help NYC.": "Per i luoghi ufficiali, consulta Food Help NYC.",
+  "Food pantry": "Dispensa alimentare",
+  "Soup kitchen": "Mensa sociale",
+  "Food pantry – Halal": "Dispensa alimentare – Halal",
+  "Food pantry – HIV customers": "Dispensa alimentare – Persone con HIV",
+  "Food pantry – Kosher": "Dispensa alimentare – Kosher",
+  "Food pantry – Mobile": "Dispensa alimentare – Mobile",
+  "Soup kitchen – Kosher": "Mensa sociale – Kosher",
+  "Soup kitchen – Mobile": "Mensa sociale – Mobile"
 }

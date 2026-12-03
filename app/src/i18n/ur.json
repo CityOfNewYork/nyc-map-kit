@@ -185,5 +185,38 @@
   "Showing {shown} of {n} events": {
     "one": "{n} تقریب میں سے {shown} دکھائی جا رہی ہیں",
     "other": "{n} تقریبات میں سے {shown} دکھائی جا رہی ہیں"
-  }
+  },
+  "Food Help NYC": "Food Help NYC",
+  "Find free food near you": "اپنے قریب مفت کھانا تلاش کریں",
+  "Food pantries and soup kitchens across the five boroughs give out free food.": "پانچوں بورو میں فوڈ پینٹریز اور سوپ کچن مفت کھانا دیتے ہیں۔",
+  "To apply for SNAP and other food benefits, visit": "SNAP اور دیگر غذائی فوائد کے لیے درخواست دینے کے لیے دیکھیں",
+  "Hours and locations are subject to change.": "اوقات اور مقامات تبدیل ہو سکتے ہیں۔",
+  "It is possible additional food locations are open but not featured on this map.": "ممکن ہے کھانے کے کچھ اور مقامات بھی کھلے ہوں جو اس نقشے پر نہیں دکھائے گئے۔",
+  "Map of free food locations": "مفت کھانے کے مقامات کا نقشہ",
+  "Food locations": "کھانے کے مقامات",
+  "No locations match your filters.": "آپ کے فلٹرز سے کوئی مقام میل نہیں کھاتا۔",
+  "{n} locations": {
+    "one": "{n} مقام",
+    "other": "{n} مقامات"
+  },
+  "Showing {shown} of {n} locations": {
+    "one": "{n} مقام میں سے {shown} دکھایا جا رہا ہے",
+    "other": "{n} مقامات میں سے {shown} دکھائے جا رہے ہیں"
+  },
+  "Show {n} locations": {
+    "one": "{n} مقام دکھائیں",
+    "other": "{n} مقامات دکھائیں"
+  },
+  "These locations are in the same place.": "یہ مقامات ایک ہی جگہ پر ہیں۔",
+  "Location type": "مقام کی قسم",
+  "Opens {day} at {time}": "{day} کو {time} بجے کھلے گا",
+  "For official locations, see Food Help NYC.": "سرکاری مقامات کے لیے Food Help NYC دیکھیں۔",
+  "Food pantry": "فوڈ پینٹری",
+  "Soup kitchen": "سوپ کچن",
+  "Food pantry – Halal": "فوڈ پینٹری – حلال",
+  "Food pantry – HIV customers": "فوڈ پینٹری – ایچ آئی وی سے متاثرہ افراد",
+  "Food pantry – Kosher": "فوڈ پینٹری – کوشر",
+  "Food pantry – Mobile": "فوڈ پینٹری – موبائل",
+  "Soup kitchen – Kosher": "سوپ کچن – کوشر",
+  "Soup kitchen – Mobile": "سوپ کچن – موبائل"
 }
