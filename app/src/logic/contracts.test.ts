@@ -6,6 +6,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import type { FeatureCollection, LineString, Point } from "geojson";
 import { describe, expect, test } from "vitest";
+import { KINDS, PROGRAM_CONFIG } from "../foodhelp/logic/programs.ts";
 import { EVENT_CONFIG, EVENT_KINDS, eventWhen } from "../trick-or-streets/logic/events.ts";
 import { CENTER_CONFIG, CENTER_KINDS } from "../warming/logic/centers.ts";
 import { DATASETS } from "../warming/logic/dataset.ts";
@@ -155,6 +156,8 @@ describe("translations", () => {
     for (const { label } of CENTER_KINDS.values()) out.add(label);
     for (const field of EVENT_CONFIG.facts ?? []) out.add(field.label);
     for (const { label } of EVENT_KINDS.values()) out.add(label);
+    for (const field of [...PROGRAM_CONFIG.actions ?? [], ...PROGRAM_CONFIG.card ?? []]) out.add(field.label);
+    for (const { label } of KINDS.values()) out.add(label);
     return out;
   }
 
