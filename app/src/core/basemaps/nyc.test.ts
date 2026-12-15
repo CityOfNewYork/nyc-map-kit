@@ -4,8 +4,8 @@ import {
   OTI_CREDIT, OUTSIDE, POSITRON_LAND, POSITRON_RUNWAY, warmTint,
 } from "../basemap-style.ts";
 import {
-  addNycCemeteries, loadEsriStyle, NYC_BASEMAP_STYLE, nycBasemapPalette, nycLabels,
-  nycRoadsAsLines, nycShields, quietNycDetail, quietNycRegion,
+  addGovernorsIsland, addNycCemeteries, loadEsriStyle, NYC_BASEMAP_STYLE, nycBasemapPalette,
+  nycLabels, nycRoadsAsLines, nycShields, quietNycDetail, quietNycRegion,
 } from "./nyc.ts";
 import { protomapsStyle } from "./protomaps.ts";
 
@@ -16,7 +16,8 @@ const CEMETERY = "hsl(96, 16%, 83%)";
 function styleNyc(style: StyleSpecification, lang = "en") {
   const quiet = nycRoadsAsLines(quietNycDetail(nycBasemapPalette(style, PALETTE)));
   const labelled = nycShields(nycLabels(quiet, lang), "https://example.test/maps/warming.html");
-  return quietNycRegion(addNycCemeteries(labelled, "cemeteries.geojson", CEMETERY));
+  const parks = addGovernorsIsland(labelled, PALETTE.park);
+  return quietNycRegion(addNycCemeteries(parks, "cemeteries.geojson", CEMETERY));
 }
 
 const unmatched = (style: StyleSpecification) =>
@@ -49,6 +50,7 @@ function fixture(): StyleSpecification {
       fill("NYC Open Space", "NYC Open Space", { "fill-color": "#96A797" }),
       fill("Plaza/Plaza", "Plaza", { "fill-opacity": { stops: [[14, 0.25], [15, 1]] } }),
       fill("Region Parks", "Region Parks", { "fill-color": "#B5C9A5" }),
+      fill("Parks/Park Boundary", "Parks", { "fill-color": "#B5C9A5" }),
       fill("Inland Hydrography", "Inland Hydrography", { "fill-color": "#88A9BC" }),
       fill("Region Hydrography/Swamp or Marsh", "Region Hydrography",
         { "fill-pattern": "Region Hydrography/Swamp or Marsh" }),
@@ -178,6 +180,19 @@ describe("the NYC basemap steps", () => {
     expect(names.filter).toEqual(["all", ["==", ["geometry-type"], "Point"],
       [">=", ["zoom"], ["min", ["-", ["get", "min_zoom"], 1], 14]]]);
     expect(unmatched(style)).not.toContain("Parks/label/Default");
+  });
+
+  test("draw Governors Island as a park, under the tiles' parks, and name it as one", () => {
+    const style = warmTint(styleNyc(fixture()));
+    const ids = style.layers.map((l) => l.id);
+    expect(ids.indexOf("governors_island_park")).toBe(ids.indexOf("Parks/Park Boundary") - 1);
+    const layer = (id: string) => style.layers.find((l) => l.id === id);
+    expect(layer("governors_island_park")?.paint).toMatchObject({ "fill-color": PALETTE.park });
+    const [name, parks] = [layer("governors_island_name"), layer("Parks/label/Default")];
+    if (name?.type !== "symbol" || parks?.type !== "symbol") throw new Error("no name layers");
+    expect(name).not.toHaveProperty("source-layer");
+    expect(name.layout).toEqual({ ...parks.layout, "text-field": ["get", "name"] });
+    expect(name.paint).toEqual(parks.paint);
   });
 
   test("draw streets as centre lines at every zoom, not as roadbed", () => {

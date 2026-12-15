@@ -7,6 +7,7 @@
  * labels are English only: every label layer prints a single `_name` field, so
  * setStyleLanguage has nothing to switch to and is not applied.
  */
+import type { FeatureCollection } from "geojson";
 import type {
   ExpressionSpecification, StyleSpecification, SymbolLayerSpecification,
 } from "maplibre-gl";
@@ -16,6 +17,7 @@ import {
   PARK_NAME_ZOOM, POSITRON_LAND, POSITRON_ROADS, POSITRON_RUNWAY, reportUnmatched, SHIELD_ZOOM,
   warmTint,
 } from "../basemap-style.ts";
+import GOVERNORS_ISLAND from "../governors-island.json";
 import { PROTOMAPS_SPRITE } from "./protomaps.ts";
 import type { Palette } from "./index.ts";
 
@@ -30,7 +32,8 @@ export async function loadNyc(lang: string, palette: Palette): Promise<StyleSpec
   const style = await loadEsriStyle(NYC_BASEMAP_STYLE);
   const quiet = nycRoadsAsLines(quietNycDetail(nycBasemapPalette(style, palette)));
   const labelled = nycShields(nycLabels(quiet, lang), document.baseURI);
-  return warmTint(quietNycRegion(addNycCemeteries(labelled, CEMETERIES, palette.cemetery)));
+  const parks = addGovernorsIsland(labelled, palette.park);
+  return warmTint(quietNycRegion(addNycCemeteries(parks, CEMETERIES, palette.cemetery)));
 }
 
 /** OTI's style as published, for comparison. */
@@ -245,6 +248,43 @@ export function addNycCemeteries(
       layout: { ...parkNames.layout, "text-field": ["get", "name"] },
       paint: { ...parkNames.paint },
     });
+  }
+  reportUnmatched(style, hits);
+  return style;
+}
+
+/**
+ * Draw Governors Island in `color`, as a park, and name it, in place. Runs after
+ * nycLabels, whose park names its name copies.
+ *
+ * NYC Parks does not run the island, so the tiles' parks layer leaves it out, and their
+ * land layer does not tell it from the rest of the city. Its outline, in
+ * governors-island.json, is City Planning's 2020 census tract 5 of Manhattan, the island
+ * only, simplified to about a metre; its name is printed at the point farthest from the
+ * shore. It is drawn directly below the tiles' parks, so the paths, roads and buildings on
+ * it are drawn as in any park.
+ */
+export function addGovernorsIsland(style: StyleSpecification, color: string): StyleSpecification {
+  const layers = style.layers;
+  if (layers.some((l) => l.id === "governors_island_park")) return style;
+  const hits = { "Parks/Park Boundary": 0, "Parks/label/Default": 0 };
+  const source = "governors_island";
+  style.sources = { ...style.sources,
+    [source]: { type: "geojson", data: GOVERNORS_ISLAND as FeatureCollection } };
+  const park = layers.findIndex((l) => l.id === "Parks/Park Boundary");
+  if (park >= 0) {
+    hits["Parks/Park Boundary"]++;
+    layers.splice(park, 0, { id: "governors_island_park", type: "fill", source,
+      paint: { "fill-color": color, "fill-antialias": false } });
+  }
+  const names = layers.findIndex((l) => l.id === "Parks/label/Default");
+  const parkNames = layers[names];
+  if (parkNames?.type === "symbol") {
+    hits["Parks/label/Default"]++;
+    const { "source-layer": _, filter: __, ...kept } = parkNames;
+    layers.splice(names + 1, 0, { ...kept, id: "governors_island_name", source,
+      filter: ["==", ["geometry-type"], "Point"],
+      layout: { ...kept.layout, "text-field": ["get", "name"] } });
   }
   reportUnmatched(style, hits);
   return style;
