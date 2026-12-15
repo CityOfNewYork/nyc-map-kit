@@ -11,7 +11,7 @@ It works on several priorities City maps share:
 
 The kit is a small, fast map that runs as static files: OTI's NYC Basemap, data from any source, City geocoding for search, and an interface in English and New York State's 12 most common other languages.
 
-**Live maps**, published from `main` to GitHub Pages (prototypes only):
+**Example maps**, published from `main` to GitHub Pages (prototypes only):
 
 - [Public computer centers](https://cityofnewyork.github.io/nyc-map-kit/app/)
 - [SNAP volunteer opportunities](https://cityofnewyork.github.io/nyc-map-kit/app/snap.html)
